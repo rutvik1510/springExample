@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+    <!--
+      <bean id="myBean1" class="org.example.HelloService">
+
+      <property name="msg" value="Hello, Spring! from setter"/>
+
+
+
+     </bean>
+
+     -->
+
+    <bean id="UpiPayment" class="org.example.UpiPayment"/>
+    <bean id="ExpenseManager" class="org.example.ExpenseManager">
+        <constructor-arg name="ps" ref="UpiPayment"/>
+    </bean>
+
+
+
+
+</beans>
