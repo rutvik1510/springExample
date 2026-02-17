@@ -18,12 +18,16 @@
 
      -->
 
-    <bean id="UpiPayment" class="org.example.UpiPayment"/>
-    <bean id="ExpenseManager" class="org.example.ExpenseManager">
-        <constructor-arg name="ps" ref="UpiPayment"/>
-    </bean>
+    <!-- bean definitions for payment implementations -->
+    <bean id="upi" class="org.example.UpiPayment"/>
+    <bean id="creditCard" class="org.example.Creditcard"/>
+    <bean id="debitCard" class="org.example.DebitCard"/>
 
+    <!-- notification beans -->
+    <bean id="emailService" class="org.example.EmailService"/>
+    <bean id="notificationService" class="org.example.NotificationService"/>
 
-
+    <!-- expense tracker bean (ExpenseManager) -->
+    <bean id="expTracker" class="org.example.ExpenseManager"/>
 
 </beans>
